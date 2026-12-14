@@ -866,3 +866,16 @@ body.home .op-header:not(.is-solid):not(.is-menu) .op-brand img{filter:none;cont
 .op-hero__bar .op-facts div:nth-child(3)::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);align-self:center}
 @media (max-width:359px){.op-hero__bar .op-facts div:nth-child(3)::after{display:none}}
 }
+
+/* dostępność na telefonie: nazwa, pasek i liczby jedno pod drugim, strzałka w rogu */
+@media (max-width:640px){
+.op-avail__row .op-avail__link{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "b" "c";gap:.65rem}
+.op-avail__link .op-avail__name{padding-right:2.25rem;font-size:1.1rem;line-height:1.3}
+.op-avail__link .op-avail__bar{height:12px;min-width:0}
+.op-avail__link .op-avail__nums{justify-content:flex-start;align-items:baseline;text-align:left;font-size:.95rem}
+.op-avail__link .op-avail__nums strong{font-size:1.45rem}
+.op-avail__link .op-avail__nums::after{position:absolute;right:1rem;top:1rem;margin:0}
+.op-avail__group{font-size:1.1rem;align-items:flex-start}
+.op-avail__group::before{margin-top:.45em}
+.op-avail-box .op-legend{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1rem}
+}
