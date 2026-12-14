@@ -17,14 +17,17 @@
 
   var VERT = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   // k=1: zwykła perspektywa; k=0.5: projekcja stereograficzna (mała planeta)
-  var FRAG = 'precision highp float;uniform sampler2D t;uniform vec2 res;uniform float f,k,yaw,pitch;' +
+  // bez tego przy mipmapach na łączeniu brzegów zdjęcia widać pionową kreskę
+  if (!gl.getExtension('OES_standard_derivatives')) return;
+  var FRAG = '#extension GL_OES_standard_derivatives : enable\nprecision highp float;uniform sampler2D t;uniform vec2 res;uniform float f,k,yaw,pitch;' +
     'void main(){vec2 p=gl_FragCoord.xy-.5*res;float r=max(length(p),.0001);' +
     'float th=min(atan(r*k/f)/k,3.14159);vec3 c=vec3(sin(th)*p/r,cos(th));' +
     'float cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw);' +
     'vec3 q=vec3(c.x,c.y*cp+c.z*sp,-c.y*sp+c.z*cp);' +
     'vec3 d=vec3(q.x*cy+q.z*sy,q.y,-q.x*sy+q.z*cy);' +
     'float u=atan(d.x,d.z)/6.2831853+.5;float v=.5-asin(clamp(d.y,-1.,1.))/3.14159265;' +
-    'gl_FragColor=texture2D(t,vec2(fract(u),v));}';
+    'float a=fract(u),b=fract(u+.5)-.5;' +
+    'gl_FragColor=texture2D(t,vec2(fwidth(a)<=fwidth(b)+.00001?a:b,v));}';
 
   function shader(type, src) {
     var s = gl.createShader(type);
@@ -59,15 +62,22 @@
     img.onload = function () {
       var tex = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      var an = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
       ready = true;
       root.classList.add('is-ready');
       wake();
     };
-    img.src = root.getAttribute('data-pano');
+    // duży plik (8192 px) tylko na dużych ekranach z myszką; telefon dostaje 4096 px
+    var saving = navigator.connection && navigator.connection.saveData;
+    var hd = !saving && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192 &&
+      window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches;
+    img.src = root.getAttribute(hd ? 'data-pano-hd' : 'data-pano');
   }
 
   function smooth(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
