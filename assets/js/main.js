@@ -347,15 +347,38 @@
   if (!live && !sel) return;
   Promise.all([J.load('units'), J.load('rowhouses').catch(function () { return { items: [] }; })]).then(function (r) {
     var units = r[0].items, rows = r[1].items;
-    var avail = units.concat(rows).filter(function (i) { return i.status === 'available'; });
-    if (live && avail.length) {
-      var min = Math.min.apply(null, avail.map(function (i) { return i.ppm2 || Infinity; }).filter(isFinite));
-      var w = avail.length;
-      live.querySelector('[data-hero-live-text]').textContent = w + ' ' + (w === 1 ? 'dostępny lokal' : (w % 10 > 1 && w % 10 < 5 && (w < 12 || w > 14)) ? 'dostępne lokale' : 'dostępnych lokali') + (isFinite(min) ? ' · od ' + J.money(Math.round(min)) + ' / m²' : '');
-      live.hidden = false;
-    }
+    var offers = units.filter(function (x) { return x.status === 'available' && x.price; });
+    if (live && offers.length) rotateOffers(offers.sort(function (a, b) { return a.price - b.price; }));
     if (sel) initCalc(units.filter(function (i) { return i.status === 'available' && i.price; }).concat(rows.filter(function (i) { return i.status === 'available' && i.price; })));
   }).catch(function () { if (sel) sel.innerHTML = '<option value="">Lista chwilowo niedostępna</option>'; });
+
+  /* Hero: co 4 s inne wolne mieszkanie; pauza po najechaniu i fokusie, bez rotacji przy ograniczonym ruchu */
+  function rotateOffers(list) {
+    var kicker = live.querySelector('[data-live-kicker]'), value = live.querySelector('[data-live-value]');
+    var n = 0, paused = false;
+    // na zmianę różne metraże (od najtańszej oferty), żeby kolejne karty się różniły
+    var groups = {};
+    list.forEach(function (x) { (groups[x.area] = groups[x.area] || []).push(x); });
+    var queues = Object.keys(groups).map(function (k) { return groups[k]; }).sort(function (a, b) { return a[0].price - b[0].price; });
+    list = [];
+    while (queues.length) { queues.forEach(function (q) { list.push(q.shift()); }); queues = queues.filter(function (q) { return q.length; }); }
+    function draw() {
+      var it = list[n];
+      kicker.textContent = 'Mieszkanie ' + it.code.replace('-', '');
+      value.textContent = String(it.area.toFixed(2)).replace('.', ',') + ' m² · ' + J.money(it.price);
+      live.href = 'mieszkania/' + it.code.toLowerCase() + '.html';
+    }
+    draw();
+    live.hidden = false;
+    if (list.length < 2 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    ['mouseenter', 'focus'].forEach(function (e) { live.addEventListener(e, function () { paused = true; }); });
+    ['mouseleave', 'blur'].forEach(function (e) { live.addEventListener(e, function () { paused = false; }); });
+    setInterval(function () {
+      if (paused || document.hidden) return;
+      live.classList.add('is-swap');
+      setTimeout(function () { n = (n + 1) % list.length; draw(); live.classList.remove('is-swap'); }, 250);
+    }, 4000);
+  }
 
   function initCalc(list) {
     var form = document.querySelector('[data-calc]');
