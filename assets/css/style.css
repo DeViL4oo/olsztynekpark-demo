@@ -914,3 +914,11 @@ body.home .op-header:not(.is-solid):not(.is-menu) .op-brand img{filter:none;cont
 .op-pagehead + .op-section--pine{padding-top:clamp(1rem,3vw,2rem)}
 .op-pagehead + .op-section--pine::before,.op-pagehead + .op-section--pine::after{display:none}
 
+/* telefon: pasek porównania i pasek kontaktu to ten sam kształt, szerokość i tło */
+@media (max-width:760px){
+.cmp-tray{left:.75rem;right:.75rem;bottom:5.125rem;width:auto;max-width:none;transform:none;gap:.5rem;padding:.5rem;border-radius:999px;background:rgba(11,20,16,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(11,20,16,.4)}
+.cmp-tray__names{flex:1;min-width:0;padding-left:.75rem}
+.cmp-tray__open{flex:none;min-height:46px}
+.cmp-tray__clear{flex:none;width:46px;height:46px}
+}
+.op-sticky .op-btn{white-space:nowrap;padding-inline:.5rem}
