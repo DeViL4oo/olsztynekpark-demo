@@ -925,8 +925,8 @@ body.home .op-header:not(.is-solid):not(.is-menu) .op-brand img{filter:none;cont
 
 /* ---------- panorama 360 ---------- */
 .op-360{position:relative;background:var(--pine-950);color:#fff}
-.op-360__pin{position:relative;height:min(80svh,760px);overflow:hidden;background:var(--pine-950) url("../img/360/osiedle-360.jpg") center/cover}
-.op-360.is-gl .op-360__pin{background-image:none}
+.op-360__pin{position:relative;height:min(80svh,760px);overflow:hidden;background:var(--pine-950)}
+.op-360.no-gl .op-360__pin{background:var(--pine-950) url("../img/360/osiedle-360.webp") center/cover}
 .op-360.is-scrolly{height:240vh}
 .op-360.is-scrolly .op-360__pin{position:sticky;top:var(--header-h,76px);height:calc(100svh - var(--header-h,76px))}
 .op-360 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s var(--ease)}

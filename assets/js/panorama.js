@@ -7,6 +7,7 @@
   'use strict';
   var root = document.querySelector('[data-pano]');
   if (!root) return;
+  root.classList.add('no-gl'); // zdjęcie zastępcze pobieramy tylko, gdy WebGL nie zadziała
   var canvas = root.querySelector('canvas');
   var gl = canvas.getContext('webgl', { antialias: false, alpha: false }) || canvas.getContext('experimental-webgl');
   if (!gl) return; // zostaje sekcja ze zdjęciem zastępczym
@@ -55,7 +56,7 @@
   var view = { yaw: 0, pitch: 0, f: 1, k: 1, w: 1, h: 1, p: reduced ? 1 : 0 };
 
   if (!reduced) root.classList.add('is-scrolly');
-  root.classList.add('is-gl');
+  root.classList.remove('no-gl');
 
   function load() {
     var img = new Image();
