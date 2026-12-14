@@ -852,3 +852,17 @@ body.home .op-header:not(.is-solid):not(.is-menu) .op-brand img{filter:none;cont
   .op-cc{animation:none}
   .op-cc__btn{transition:none}
 }
+
+/* pasek pod hero na telefonie: dwa metraże obok siebie, adres pod nimi */
+@media (max-width:760px){
+.op-hero__bar .op-facts{grid-template-columns:1fr 1fr;gap:0;padding-block:0;text-align:center}
+.op-hero__bar .op-facts div,.op-hero__bar .op-facts div+div,.op-hero__bar .op-facts div:nth-child(n+3){justify-content:flex-end;align-items:center;gap:.4rem;padding:1.15rem .5rem;border:0}
+.op-hero__bar .op-facts div:nth-child(2){border-left:1px solid rgba(255,255,255,.14)}
+.op-hero__bar .op-facts dd{font-size:clamp(1.6rem,7.6vw,2rem)}
+.op-hero__bar .op-facts dt{max-width:11rem;line-height:1.35;font-size:.8rem;text-wrap:balance}
+.op-hero__bar .op-facts div:nth-child(3){grid-column:1/-1;flex-direction:row-reverse;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:.5rem;padding-block:.95rem;border-top:1px solid rgba(255,255,255,.14)}
+.op-hero__bar .op-facts div:nth-child(3) dd{font-size:1.05rem;letter-spacing:-.01em}
+.op-hero__bar .op-facts div:nth-child(3) dt{max-width:none}
+.op-hero__bar .op-facts div:nth-child(3)::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber);align-self:center}
+@media (max-width:359px){.op-hero__bar .op-facts div:nth-child(3)::after{display:none}}
+}
