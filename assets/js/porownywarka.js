@@ -23,7 +23,8 @@
     tray = h('aside', 'cmp-tray'); tray.hidden = true; tray.setAttribute('aria-label', 'Mieszkania do porównania');
     count = h('span', 'cmp-tray__count', '0');
     names = h('span', 'cmp-tray__names');
-    var open = h('button', 'op-btn op-btn--amber cmp-tray__open', 'Porównaj mieszkania'); open.type = 'button';
+    var open = h('button', 'op-btn op-btn--amber cmp-tray__open', 'Porównaj'); open.type = 'button';
+    open.appendChild(h('span', 'cmp-long', ' mieszkania'));
     var clear = h('button', 'cmp-tray__clear', '×'); clear.type = 'button'; clear.setAttribute('aria-label', 'Wyczyść porównanie');
     note = h('span', 'cmp-tray__note screen-reader-text'); note.setAttribute('role', 'status');
     var lab = h('span', 'cmp-tray__label', 'Do porównania:');
@@ -93,7 +94,7 @@
         var fig = h('div', 'cmp-card__img');
         if (pl[0]) { var im = h('img'); im.src = /^(https?:)?\//.test(pl[0]) ? pl[0] : base + pl[0]; im.alt = 'Wizualizacja mieszkania ' + disp(u.code); im.loading = 'lazy'; fig.appendChild(im); }
         else fig.appendChild(h('p', '', 'Rzut dostępny u sprzedawcy'));
-        var title = h('h3', '', 'Mieszkanie ' + disp(u.code));
+        var title = h('h3'); title.append(h('span', 'cmp-long', 'Mieszkanie '), disp(u.code));
         var badge = h('span', 'jc-badge is-' + u.status, api.STATUS[u.status]);
         var top = h('div', 'cmp-card__top'); top.append(title, badge);
         var dl = h('dl', 'cmp-specs');
@@ -107,7 +108,8 @@
         row('Piętro', u.floor == null ? '—' : floorName(u.floor));
         row('Miejsce postojowe', u.parking ? api.money(u.parking) : 'Brak w ofercie lokalu');
         var more = h('a', 'op-btn op-btn--primary', 'Karta mieszkania'); more.href = base + 'mieszkania/' + u.code.toLowerCase() + '.html';
-        var rm = h('button', 'cmp-card__rm', 'Usuń z porównania'); rm.type = 'button';
+        var rm = h('button', 'cmp-card__rm', 'Usuń'); rm.type = 'button';
+        rm.appendChild(h('span', 'cmp-long', ' z porównania'));
         rm.setAttribute('aria-label', 'Usuń mieszkanie ' + disp(u.code) + ' z porównania');
         rm.addEventListener('click', function () { toggle(u.code); if (saved.length) render(); });
         card.append(fig, top, dl, more, rm);
