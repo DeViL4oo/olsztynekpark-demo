@@ -922,3 +922,26 @@ body.home .op-header:not(.is-solid):not(.is-menu) .op-brand img{filter:none;cont
 .cmp-tray__clear{flex:none;width:46px;height:46px}
 }
 .op-sticky .op-btn{white-space:nowrap;padding-inline:.5rem}
+
+/* ---------- panorama 360 ---------- */
+.op-360{position:relative;background:var(--pine-950);color:#fff}
+.op-360__pin{position:relative;height:min(80svh,760px);overflow:hidden;background:var(--pine-950) url("../img/360/osiedle-360.jpg") center/cover}
+.op-360.is-gl .op-360__pin{background-image:none}
+.op-360.is-scrolly{height:240vh}
+.op-360.is-scrolly .op-360__pin{position:sticky;top:var(--header-h,76px);height:calc(100svh - var(--header-h,76px))}
+.op-360 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s var(--ease)}
+.op-360.is-ready canvas{opacity:1}
+.op-360.is-drag canvas{cursor:grabbing}
+.op-360 canvas:focus-visible{outline:3px solid var(--amber);outline-offset:-3px}
+.op-360__head{position:absolute;left:0;right:0;top:0;padding:2.25rem 1rem 3.5rem;text-align:center;pointer-events:none;background:linear-gradient(180deg,rgba(11,20,16,.72),rgba(11,20,16,0))}
+.op-360__head .op-h2{margin:0 auto;max-width:none;color:#fff;text-shadow:0 2px 16px rgba(11,20,16,.5)}
+.op-360__hint{margin:.5rem 0 0;color:#E3ECE6;text-shadow:0 1px 8px rgba(11,20,16,.8)}
+.op-360__hint-look,.op-360.is-landed .op-360__hint-fly{display:none}
+.op-360.is-landed .op-360__hint-look,.op-360:not(.is-scrolly) .op-360__hint-look{display:inline}
+.op-360:not(.is-scrolly) .op-360__hint-fly{display:none}
+.op-360.is-used .op-360__hint{opacity:0;transition:opacity .4s}
+@media (max-width:760px){
+.op-360.is-scrolly{height:210vh}
+.op-360__head{padding-top:1.5rem}
+}
+
