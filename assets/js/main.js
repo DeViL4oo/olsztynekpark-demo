@@ -412,23 +412,3 @@
     calc();
   }
 })();
-
-/* Zewnętrzne treści (np. mapa) ładowane dopiero po kliknięciu: adres tylko w data-embed-src do czasu kliknięcia. */
-(function () {
-  'use strict';
-  document.addEventListener('click', function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest('[data-embed-load]') : null;
-    if (!b) { return; }
-    var box = b.closest('[data-embed]');
-    if (!box) { return; }
-    var src = box.getAttribute('data-embed-src') || '';
-    if (!/^https:\/\//i.test(src)) { return; }
-    var f = document.createElement('iframe');
-    f.setAttribute('title', box.getAttribute('data-embed-title') || '');
-    f.setAttribute('referrerpolicy', box.getAttribute('data-embed-referrerpolicy') || 'no-referrer');
-    f.setAttribute('loading', 'lazy');
-    f.setAttribute('src', src);
-    box.parentNode.replaceChild(f, box);
-    f.focus();
-  });
-})();
