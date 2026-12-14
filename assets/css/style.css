@@ -588,7 +588,7 @@ body.home .op-header.is-menu,body.home .op-header.is-solid{background:rgba(255,2
 
 /* podstrony: nagłówek ze zdjęciem */
 .op-pagehead{position:relative;overflow:hidden;isolation:isolate;padding:clamp(4rem,10vw,8rem) 0 clamp(3rem,7vw,5.5rem)}
-.op-pagehead::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ph,url("../img/2025/01/CAM_03-p2-scaled.jpg")) center 40%/cover;opacity:.55}
+.op-pagehead::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--ph,url("../img/2025/01/CAM_03-p2-scaled.webp")) center 40%/cover;opacity:.55}
 .op-pagehead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--pine-900) 12%,rgba(20,32,26,.55) 70%,rgba(20,32,26,.25))}
 .op-pagehead__title{font-size:clamp(2.6rem,1.6rem + 5vw,5.6rem);letter-spacing:-.035em}
 
@@ -614,7 +614,7 @@ body.home .op-header.is-menu,body.home .op-header.is-solid{background:rgba(255,2
 /* v13 – dopracowanie */
 .op-footer__claim{max-width:16ch}
 .op-section--pine{position:relative;overflow:hidden;isolation:isolate}
-.op-section--pine::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../img/2024/08/CAM_06JPG-2.jpg") center 60%/cover;opacity:.22;filter:saturate(.7)}
+.op-section--pine::before{content:"";position:absolute;inset:0;z-index:-2;background:url("../img/2024/08/CAM_06JPG-2.webp") center 60%/cover;opacity:.22;filter:saturate(.7)}
 .op-section--pine::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--pine-900) 0%,rgba(20,32,26,.7) 50%,var(--pine-900) 100%)}
 .op-route__line{stroke-dasharray:2 7;animation:routeFlow 30s linear infinite}
 @keyframes routeFlow{to{stroke-dashoffset:-180}}
